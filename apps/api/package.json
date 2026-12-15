@@ -1,0 +1,7 @@
+{
+  "name": "@phyonetee/api",
+  "private": true,
+  "dependencies": {
+    "@phyonetee/shared": "workspace:*"
+  }
+}

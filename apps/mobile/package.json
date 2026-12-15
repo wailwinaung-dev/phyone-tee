@@ -1,0 +1,7 @@
+{
+  "name": "@phyonetee/mobile",
+  "private": true,
+  "dependencies": {
+    "@phyonetee/shared": "workspace:*"
+  }
+}
