@@ -1,24 +1,51 @@
-import { ScrollView, StyleSheet, View, Alert } from 'react-native';
+import { ScrollView, StyleSheet, View, Alert, Switch } from 'react-native';
 import { AppButton } from '@/components/ui/AppButton';
 import { AppText } from '@/components/ui/AppText';
 import { colors } from '@/theme/colors';
 import { spacing, layout } from '@/theme/spacing';
+import { useState } from 'react';
 
 export function Playground() {
+  const [isDisabled, setIsDisabled] = useState(false);
+  const [isSaving, setIsSaving] = useState(false);
+
+  async function handleSave() {
+    try {
+      setIsSaving(true);
+
+      await new Promise((resolve) => {
+        setTimeout(resolve, 3000);
+      });
+
+      Alert.alert('Success', 'Expense saved successfully');
+    } catch {
+      Alert.alert('Error', 'Failed to save expense');
+    } finally {
+      setIsSaving(false);
+    }
+  }
   return (
     <ScrollView style={styles.container} contentContainerStyle={styles.content}>
+      <View style={styles.switchRow}>
+        <AppText variant="bodyMedium">Disable Buttons</AppText>
+
+        <Switch value={isDisabled} onValueChange={setIsDisabled} />
+      </View>
       <View style={styles.group}>
         <AppText variant="title">Button Variants</AppText>
 
         <AppButton
           title="Save Expense"
-          onPress={() => Alert.alert('Primary')}
+          disabled={isDisabled}
+          loading={isSaving}
+          onPress={handleSave}
         />
 
         <AppButton
           title="Add Wallet"
           variant="secondary"
           onPress={() => Alert.alert('Secondary')}
+          disabled={isDisabled}
         />
 
         <AppButton
@@ -31,6 +58,7 @@ export function Playground() {
           title="Delete Transaction"
           variant="danger"
           onPress={() => Alert.alert('Danger')}
+          disabled={isDisabled}
         />
 
         <AppButton
@@ -97,5 +125,10 @@ const styles = StyleSheet.create({
   },
   expense: {
     color: colors.expense
+  },
+  switchRow: {
+    flexDirection: 'row',
+    alignItems: 'center',
+    justifyContent: 'space-between'
   }
 });

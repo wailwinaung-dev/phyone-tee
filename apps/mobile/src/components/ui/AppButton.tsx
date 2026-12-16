@@ -1,4 +1,4 @@
-import { Pressable, StyleSheet } from 'react-native';
+import { Pressable, StyleSheet, ActivityIndicator } from 'react-native';
 import type { ViewStyle, TextStyle } from 'react-native';
 import { AppText } from './AppText';
 import { colors } from '@/theme/colors';
@@ -12,6 +12,8 @@ interface AppButtonProps {
   title: string;
   language?: keyof typeof typography;
   variant?: ButtonVariant;
+  disabled?: boolean;
+  loading?: boolean;
   onPress: () => void;
 }
 
@@ -64,26 +66,37 @@ export function AppButton({
   title,
   language = 'en',
   variant = 'primary',
+  disabled = false,
+  loading = false,
   onPress
 }: AppButtonProps) {
   const variantStyles = buttonVariants[variant];
+  const isDisabled = disabled || loading;
   return (
     <Pressable
+      accessibilityLabel={title}
+      accessibilityState={{ disabled: isDisabled, busy: loading }}
       accessibilityRole="button"
       style={({ pressed }) => [
         styles.button,
         variantStyles.container,
-        pressed && styles.pressed
+        pressed && !isDisabled && styles.pressed,
+        disabled && !loading && styles.disabled
       ]}
       onPress={onPress}
+      disabled={isDisabled}
     >
-      <AppText
-        variant="bodyMedium"
-        language={language}
-        style={[styles.title, variantStyles.title]}
-      >
-        {title}
-      </AppText>
+      {loading ? (
+        <ActivityIndicator size="small" color={variantStyles.title.color} />
+      ) : (
+        <AppText
+          variant="bodyMedium"
+          language={language}
+          style={[styles.title, variantStyles.title]}
+        >
+          {title}
+        </AppText>
+      )}
     </Pressable>
   );
 }
@@ -103,5 +116,8 @@ const styles = StyleSheet.create({
   pressed: {
     opacity: 0.8,
     transform: [{ scale: 0.97 }]
+  },
+  disabled: {
+    opacity: 0.5
   }
 });
