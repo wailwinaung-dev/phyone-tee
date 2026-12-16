@@ -4,8 +4,10 @@
   "main": "expo-router/entry",
   "dependencies": {
     "@phyonetee/shared": "workspace:*",
+    "@react-native-vector-icons/ionicons": "^14.0.0",
     "expo": "~57.0.34",
     "expo-constants": "~57.0.25",
+    "expo-font": "~57.0.4",
     "expo-linking": "~57.0.14",
     "expo-router": "~57.0.32",
     "expo-status-bar": "~57.0.1",
