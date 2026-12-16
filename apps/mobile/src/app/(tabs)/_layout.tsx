@@ -1,14 +1,15 @@
 import { Tabs } from 'expo-router';
 import { Ionicons } from '@react-native-vector-icons/ionicons';
+import { colors } from '@/theme/colors';
 
 export default function TabLayout() {
   return (
     <Tabs
       screenOptions={{
-        tabBarActiveTintColor: '#123D30',
-        tabBarInactiveTintColor: '#94A3A0',
+        tabBarActiveTintColor: colors.tabActive,
+        tabBarInactiveTintColor: colors.tabInactive,
         tabBarStyle: {
-          backgroundColor: '#FFFFFF'
+          backgroundColor: colors.background
         }
       }}
     >
