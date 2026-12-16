@@ -1,0 +1,74 @@
+import { ScrollView, StyleSheet, View } from 'react-native';
+
+import { AppText } from '@/components/ui/AppText';
+import { colors } from '@/theme/colors';
+import { spacing, layout } from '@/theme/spacing';
+
+export function Playground() {
+  return (
+    <ScrollView
+      style={styles.container}
+      contentContainerStyle={styles.content}
+    >
+      <View style={styles.group}>
+        <AppText variant="heading">Family Balance</AppText>
+
+        <AppText variant="heading" language="my">
+          မိသားစု လက်ကျန်ငွေ
+        </AppText>
+      </View>
+
+      <View style={styles.group}>
+        <AppText variant="title">Monthly Summary</AppText>
+
+        <AppText variant="title" language="my">
+          လစဉ် ငွေစာရင်းအနှစ်ချုပ်
+        </AppText>
+      </View>
+
+      <View style={styles.group}>
+        <AppText>This is default text.</AppText>
+
+        <AppText language="my">
+          မိသားစု၏ ဝင်ငွေနှင့် အသုံးစရိတ်များ
+        </AppText>
+      </View>
+
+      <View style={styles.group}>
+        <AppText variant="title" style={styles.income}>
+          Income
+        </AppText>
+
+        <AppText variant="title" style={styles.expense}>
+          Expenses
+        </AppText>
+      </View>
+
+      <AppText language="my" numberOfLines={1} selectable>
+        မိသားစု၏ လစဉ်ဝင်ငွေနှင့် အသုံးစရိတ်စာရင်းများကို
+        တစ်နေရာတည်းတွင် စီမံခန့်ခွဲနိုင်ပါသည်။
+      </AppText>
+    </ScrollView>
+  );
+}
+
+const styles = StyleSheet.create({
+  container: {
+    flex: 1,
+    backgroundColor: colors.background,
+  },
+  content: {
+    paddingHorizontal: layout.screenPadding,
+    paddingVertical: layout.sectionGap,
+    gap: layout.sectionGap,
+  },
+  group: {
+    gap: spacing[8],
+  },
+  income: {
+    color: colors.income,
+  },
+  expense: {
+    color: colors.expense,
+  },
+});
