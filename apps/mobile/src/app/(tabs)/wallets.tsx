@@ -1,7 +1,6 @@
 import { StyleSheet, Text, View } from 'react-native';
 
 export default function WalletsScreen() {
-
   return (
     <View style={styles.container}>
       <Text style={styles.title}>My Wallets</Text>

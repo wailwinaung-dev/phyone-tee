@@ -26,18 +26,18 @@ export default function TabLayout() {
         }}
       />
 
-      <Tabs.Screen 
-      name="wallets" 
-      options={{ 
-        title: 'Wallets',
-        tabBarIcon: ({ focused, color, size }) => (
-          <Ionicons
-            name={focused ? 'wallet' : 'wallet-outline'}
-            color={color}
-            size={size}
-          />
-        )
-      }} 
+      <Tabs.Screen
+        name="wallets"
+        options={{
+          title: 'Wallets',
+          tabBarIcon: ({ focused, color, size }) => (
+            <Ionicons
+              name={focused ? 'wallet' : 'wallet-outline'}
+              color={color}
+              size={size}
+            />
+          )
+        }}
       />
     </Tabs>
   );
