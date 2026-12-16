@@ -1,15 +1,26 @@
-import { ScrollView, StyleSheet, View } from 'react-native';
-
+import { ScrollView, StyleSheet, View, Alert } from 'react-native';
+import { AppButton } from '@/components/ui/AppButton';
 import { AppText } from '@/components/ui/AppText';
 import { colors } from '@/theme/colors';
 import { spacing, layout } from '@/theme/spacing';
 
 export function Playground() {
   return (
-    <ScrollView
-      style={styles.container}
-      contentContainerStyle={styles.content}
-    >
+    <ScrollView style={styles.container} contentContainerStyle={styles.content}>
+      <View style={styles.group}>
+        <AppText variant="title">AppButton</AppText>
+
+        <AppButton
+          title="Save Expense"
+          onPress={() => Alert.alert('Expense saved')}
+        />
+
+        <AppButton
+          title="သိမ်းဆည်းမည်"
+          language="my"
+          onPress={() => Alert.alert('သိမ်းဆည်းပြီးပါပြီ')}
+        />
+      </View>
       <View style={styles.group}>
         <AppText variant="heading">Family Balance</AppText>
 
@@ -29,9 +40,7 @@ export function Playground() {
       <View style={styles.group}>
         <AppText>This is default text.</AppText>
 
-        <AppText language="my">
-          မိသားစု၏ ဝင်ငွေနှင့် အသုံးစရိတ်များ
-        </AppText>
+        <AppText language="my">မိသားစု၏ ဝင်ငွေနှင့် အသုံးစရိတ်များ</AppText>
       </View>
 
       <View style={styles.group}>
@@ -45,8 +54,8 @@ export function Playground() {
       </View>
 
       <AppText language="my" numberOfLines={1} selectable>
-        မိသားစု၏ လစဉ်ဝင်ငွေနှင့် အသုံးစရိတ်စာရင်းများကို
-        တစ်နေရာတည်းတွင် စီမံခန့်ခွဲနိုင်ပါသည်။
+        မိသားစု၏ လစဉ်ဝင်ငွေနှင့် အသုံးစရိတ်စာရင်းများကို တစ်နေရာတည်းတွင်
+        စီမံခန့်ခွဲနိုင်ပါသည်။
       </AppText>
     </ScrollView>
   );
@@ -55,20 +64,20 @@ export function Playground() {
 const styles = StyleSheet.create({
   container: {
     flex: 1,
-    backgroundColor: colors.background,
+    backgroundColor: colors.background
   },
   content: {
     paddingHorizontal: layout.screenPadding,
     paddingVertical: layout.sectionGap,
-    gap: layout.sectionGap,
+    gap: layout.sectionGap
   },
   group: {
-    gap: spacing[8],
+    gap: spacing[8]
   },
   income: {
-    color: colors.income,
+    color: colors.income
   },
   expense: {
-    color: colors.expense,
-  },
+    color: colors.expense
+  }
 });
