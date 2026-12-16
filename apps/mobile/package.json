@@ -3,6 +3,8 @@
   "private": true,
   "main": "expo-router/entry",
   "dependencies": {
+    "@expo-google-fonts/inter": "^0.4.3",
+    "@expo-google-fonts/noto-sans-myanmar": "^0.4.2",
     "@phyonetee/shared": "workspace:*",
     "@react-native-vector-icons/ionicons": "^14.0.0",
     "expo": "~57.0.34",
