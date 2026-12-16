@@ -1,5 +1,7 @@
 import { StyleSheet, Text, View } from 'react-native';
 import { colors } from '@/theme/colors';
+import { spacing, layout } from '@/theme/spacing';
+
 export default function HomeScreen() {
 
   return (
@@ -16,7 +18,8 @@ const styles = StyleSheet.create({
     flex: 1,
     backgroundColor: colors.primary,
     alignItems: 'center',
-    justifyContent: 'center'
+    justifyContent: 'center',
+    paddingHorizontal: layout.screenPadding
   },
   title: {
     fontSize: 36,
@@ -26,6 +29,6 @@ const styles = StyleSheet.create({
   subtitle: {
     fontSize: 16,
     color: colors.textOnPrimary,
-    marginTop: 8
+    marginTop: spacing[8]
   }
 });

@@ -1,5 +1,6 @@
 import { StyleSheet, Text, View } from 'react-native';
 import { colors } from '@/theme/colors';
+import { layout } from '@/theme/spacing';
 
 export default function WalletsScreen() {
   return (
@@ -15,7 +16,7 @@ const styles = StyleSheet.create({
     backgroundColor: colors.background,
     alignItems: 'center',
     justifyContent: 'center',
-    gap: 20
+    paddingHorizontal: layout.screenPadding
   },
   title: {
     fontSize: 28,
