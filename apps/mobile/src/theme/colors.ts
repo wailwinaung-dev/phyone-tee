@@ -29,5 +29,9 @@ export const colors = {
 
   // Interaction
   buttonPrimary: palette.darkGreen,
-  selectedBackground: palette.lightLime,
+  buttonSecondary: palette.lime,
+  buttonOutline: palette.forestGreen,
+  buttonDanger: palette.darkRed,
+  textOnDanger: palette.white,
+  selectedBackground: palette.lightLime
 } as const;

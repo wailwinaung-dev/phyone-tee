@@ -8,11 +8,29 @@ export function Playground() {
   return (
     <ScrollView style={styles.container} contentContainerStyle={styles.content}>
       <View style={styles.group}>
-        <AppText variant="title">AppButton</AppText>
+        <AppText variant="title">Button Variants</AppText>
 
         <AppButton
           title="Save Expense"
-          onPress={() => Alert.alert('Expense saved')}
+          onPress={() => Alert.alert('Primary')}
+        />
+
+        <AppButton
+          title="Add Wallet"
+          variant="secondary"
+          onPress={() => Alert.alert('Secondary')}
+        />
+
+        <AppButton
+          title="Cancel"
+          variant="outline"
+          onPress={() => Alert.alert('Outline')}
+        />
+
+        <AppButton
+          title="Delete Transaction"
+          variant="danger"
+          onPress={() => Alert.alert('Danger')}
         />
 
         <AppButton

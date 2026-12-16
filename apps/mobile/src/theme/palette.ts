@@ -19,4 +19,7 @@ export const palette = {
   // Orange
   orangeRed: '#EF442E',
   peach: '#FDE3D2',
+
+  // Red
+  darkRed: '#B42318'
 } as const;
