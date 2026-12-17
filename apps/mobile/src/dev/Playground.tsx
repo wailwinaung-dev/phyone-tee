@@ -5,6 +5,7 @@ import { colors } from '@/theme/colors';
 import { spacing, layout } from '@/theme/spacing';
 import { useState } from 'react';
 import { Ionicons } from '@react-native-vector-icons/ionicons';
+import { AppCard } from '@/components/ui/AppCard';
 
 export function Playground() {
   const [isDisabled, setIsDisabled] = useState(false);
@@ -27,6 +28,34 @@ export function Playground() {
   }
   return (
     <ScrollView style={styles.container} contentContainerStyle={styles.content}>
+      <AppCard style={styles.brandCard}>
+        <AppText variant="bodyMedium" language="my" style={styles.whiteText}>
+          မိသားစု လက်ကျန်ငွေ
+        </AppText>
+
+        <AppText variant="heading" style={styles.whiteText}>
+          1,250,000 Ks
+        </AppText>
+
+        <AppButton
+          title="Add Expense"
+          variant="secondary"
+          onPress={() => Alert.alert('Add Expense')}
+        />
+      </AppCard>
+      <View style={styles.group}>
+        <AppText variant="title">Card Preview</AppText>
+
+        <AppCard style={styles.walletCard}>
+          <AppText variant="bodyMedium">Family Wallet</AppText>
+
+          <AppText variant="heading">1,250,000 Ks</AppText>
+
+          <AppText variant="caption" style={styles.secondaryText}>
+            Last updated just now
+          </AppText>
+        </AppCard>
+      </View>
       <View style={styles.switchRow}>
         <AppText variant="bodyMedium">Disable Buttons</AppText>
 
@@ -144,5 +173,19 @@ const styles = StyleSheet.create({
     flexDirection: 'row',
     alignItems: 'center',
     justifyContent: 'space-between'
+  },
+  walletCard: {
+    gap: spacing[8]
+  },
+  secondaryText: {
+    color: colors.textSecondary
+  },
+  brandCard: {
+    backgroundColor: colors.primary,
+    borderColor: colors.primary,
+    gap: spacing[16]
+  },
+  whiteText: {
+    color: colors.textOnPrimary
   }
 });
