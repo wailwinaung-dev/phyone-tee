@@ -3,8 +3,9 @@ import type { ViewStyle, TextStyle } from 'react-native';
 import { AppText } from './AppText';
 import { colors } from '@/theme/colors';
 import { componentRadius } from '@/theme/radius';
-import { spacing } from '@/theme/spacing';
+import { spacing, layout } from '@/theme/spacing';
 import type { typography } from '@/theme/typography';
+import type { ReactNode } from 'react';
 
 type ButtonVariant = 'primary' | 'secondary' | 'outline' | 'danger';
 
@@ -14,12 +15,18 @@ interface AppButtonProps {
   variant?: ButtonVariant;
   disabled?: boolean;
   loading?: boolean;
+  renderIcon?: (props: ButtonIconProps) => ReactNode;
   onPress: () => void;
 }
 
 interface ButtonVariantStyle {
   container: ViewStyle;
   title: TextStyle;
+}
+
+interface ButtonIconProps {
+  color: string;
+  size: number;
 }
 
 const buttonVariants = {
@@ -68,6 +75,7 @@ export function AppButton({
   variant = 'primary',
   disabled = false,
   loading = false,
+  renderIcon,
   onPress
 }: AppButtonProps) {
   const variantStyles = buttonVariants[variant];
@@ -89,13 +97,20 @@ export function AppButton({
       {loading ? (
         <ActivityIndicator size="small" color={variantStyles.title.color} />
       ) : (
-        <AppText
-          variant="bodyMedium"
-          language={language}
-          style={[styles.title, variantStyles.title]}
-        >
-          {title}
-        </AppText>
+        <>
+          {renderIcon?.({
+            color: variantStyles.title.color,
+            size: 20
+          })}
+
+          <AppText
+            variant="bodyMedium"
+            language={language}
+            style={[styles.title, variantStyles.title]}
+          >
+            {title}
+          </AppText>
+        </>
       )}
     </Pressable>
   );
@@ -108,10 +123,13 @@ const styles = StyleSheet.create({
     paddingVertical: spacing[12],
     borderRadius: componentRadius.button,
     alignItems: 'center',
-    justifyContent: 'center'
+    justifyContent: 'center',
+    flexDirection: 'row',
+    gap: layout.iconGap
   },
   title: {
-    textAlign: 'center'
+    textAlign: 'center',
+    flexShrink: 1
   },
   pressed: {
     opacity: 0.8,

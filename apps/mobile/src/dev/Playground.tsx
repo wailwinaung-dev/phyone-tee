@@ -4,6 +4,7 @@ import { AppText } from '@/components/ui/AppText';
 import { colors } from '@/theme/colors';
 import { spacing, layout } from '@/theme/spacing';
 import { useState } from 'react';
+import { Ionicons } from '@react-native-vector-icons/ionicons';
 
 export function Playground() {
   const [isDisabled, setIsDisabled] = useState(false);
@@ -39,6 +40,9 @@ export function Playground() {
           disabled={isDisabled}
           loading={isSaving}
           onPress={handleSave}
+          renderIcon={({ color, size }) => (
+            <Ionicons name="checkmark" color={color} size={size} />
+          )}
         />
 
         <AppButton
@@ -46,12 +50,19 @@ export function Playground() {
           variant="secondary"
           onPress={() => Alert.alert('Secondary')}
           disabled={isDisabled}
+          renderIcon={({ color, size }) => (
+            <Ionicons name="add" color={color} size={size} />
+          )}
         />
 
         <AppButton
           title="Cancel"
           variant="outline"
           onPress={() => Alert.alert('Outline')}
+          disabled={isDisabled}
+          renderIcon={({ color, size }) => (
+            <Ionicons name="close" color={color} size={size} />
+          )}
         />
 
         <AppButton
@@ -59,6 +70,9 @@ export function Playground() {
           variant="danger"
           onPress={() => Alert.alert('Danger')}
           disabled={isDisabled}
+          renderIcon={({ color, size }) => (
+            <Ionicons name="trash-outline" color={color} size={size} />
+          )}
         />
 
         <AppButton
