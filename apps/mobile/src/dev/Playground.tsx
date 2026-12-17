@@ -28,25 +28,13 @@ export function Playground() {
   }
   return (
     <ScrollView style={styles.container} contentContainerStyle={styles.content}>
-      <AppCard style={styles.brandCard}>
-        <AppText variant="bodyMedium" language="my" style={styles.whiteText}>
-          မိသားစု လက်ကျန်ငွေ
-        </AppText>
-
-        <AppText variant="heading" style={styles.whiteText}>
-          1,250,000 Ks
-        </AppText>
-
-        <AppButton
-          title="Add Expense"
-          variant="secondary"
-          onPress={() => Alert.alert('Add Expense')}
-        />
-      </AppCard>
       <View style={styles.group}>
         <AppText variant="title">Card Preview</AppText>
 
-        <AppCard style={styles.walletCard}>
+        <AppCard
+          style={styles.walletCard}
+          onPress={() => Alert.alert('Family Wallet Detail')}
+        >
           <AppText variant="bodyMedium">Family Wallet</AppText>
 
           <AppText variant="heading">1,250,000 Ks</AppText>
@@ -55,7 +43,37 @@ export function Playground() {
             Last updated just now
           </AppText>
         </AppCard>
+
+        <AppCard variant="brand" style={styles.brandCard}>
+          <AppText variant="bodyMedium" language="my" style={styles.whiteText}>
+            မိသားစု လက်ကျန်ငွေ
+          </AppText>
+
+          <AppText variant="heading" style={styles.whiteText}>
+            1,250,000 Ks
+          </AppText>
+
+          <AppButton
+            title="Add Expense"
+            variant="secondary"
+            onPress={() => Alert.alert('Add Expense')}
+          />
+        </AppCard>
+        <AppCard
+          variant="outlined"
+          style={styles.walletCard}
+          onPress={() => Alert.alert('Personal Wallet Detail')}
+        >
+          <AppText variant="bodyMedium">Personal Wallet</AppText>
+
+          <AppText variant="heading">850,000 Ks</AppText>
+
+          <AppText variant="caption" style={styles.secondaryText}>
+            Only visible to you
+          </AppText>
+        </AppCard>
       </View>
+
       <View style={styles.switchRow}>
         <AppText variant="bodyMedium">Disable Buttons</AppText>
 
@@ -181,8 +199,6 @@ const styles = StyleSheet.create({
     color: colors.textSecondary
   },
   brandCard: {
-    backgroundColor: colors.primary,
-    borderColor: colors.primary,
     gap: spacing[16]
   },
   whiteText: {
