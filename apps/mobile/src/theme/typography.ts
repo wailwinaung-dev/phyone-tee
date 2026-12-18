@@ -3,6 +3,7 @@ import type { TextStyle } from 'react-native';
 type TextVariant =
   | 'caption'
   | 'label'
+  | 'input'
   | 'body'
   | 'bodyMedium'
   | 'subtitle'
@@ -14,6 +15,10 @@ type Typography = Record<Language, Record<TextVariant, TextStyle>>;
 
 export const typography = {
   en: {
+    input: {
+      fontFamily: 'InterRegular',
+      fontSize: 16
+    },
     body: {
       fontFamily: 'InterRegular',
       fontSize: 16,
@@ -52,6 +57,10 @@ export const typography = {
   },
 
   my: {
+    input: {
+      fontFamily: 'MyanmarRegular',
+      fontSize: 16
+    },
     body: {
       fontFamily: 'MyanmarRegular',
       fontSize: 16,

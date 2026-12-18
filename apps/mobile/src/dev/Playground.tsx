@@ -6,10 +6,13 @@ import { spacing, layout } from '@/theme/spacing';
 import { useState } from 'react';
 import { Ionicons } from '@react-native-vector-icons/ionicons';
 import { AppCard } from '@/components/ui/AppCard';
+import { AppInput } from '@/components/ui/AppInput';
 
 export function Playground() {
   const [isDisabled, setIsDisabled] = useState(false);
   const [isSaving, setIsSaving] = useState(false);
+  const [walletName, setWalletName] = useState('');
+  const [description, setDescription] = useState('');
 
   async function handleSave() {
     try {
@@ -28,6 +31,25 @@ export function Playground() {
   }
   return (
     <ScrollView style={styles.container} contentContainerStyle={styles.content}>
+      <View style={styles.group}>
+        <AppText variant="title">Input Preview</AppText>
+
+        <AppInput
+          label="Wallet Name"
+          placeholder="Enter wallet name"
+          value={walletName}
+          onChangeText={setWalletName}
+        />
+
+        <AppInput
+          label="မှတ်ချက်"
+          language="my"
+          placeholder="မှတ်ချက် ရေးပါ"
+          value={description}
+          onChangeText={setDescription}
+        />
+      </View>
+
       <View style={styles.group}>
         <AppText variant="title">Card Preview</AppText>
 
