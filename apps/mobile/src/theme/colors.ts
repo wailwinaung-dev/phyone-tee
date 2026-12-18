@@ -17,6 +17,9 @@ export const colors = {
   // Border
   border: palette.lightGray,
 
+  // Validation
+  error: palette.darkRed,
+
   // Navigation
   tabActive: palette.forestGreen,
   tabInactive: palette.grayGreen,

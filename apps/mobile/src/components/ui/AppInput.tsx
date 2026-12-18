@@ -10,11 +10,13 @@ import { typography } from '@/theme/typography';
 
 interface AppInputProps extends TextInputProps {
   label?: string;
+  error?: string;
   language?: keyof typeof typography;
 }
 
 export function AppInput({
   label,
+  error,
   language = 'en',
   onFocus,
   onBlur,
@@ -48,9 +50,21 @@ export function AppInput({
           styles.input,
           typography[language].input,
           isFocused && styles.focused,
+          error ? styles.invalid : null,
           style,
         ]}
       />
+
+      {error ? (
+        <AppText
+          variant="caption"
+          language={language}
+          style={styles.errorMessage}
+          accessibilityLiveRegion="polite"
+        >
+          {error}
+        </AppText>
+      ) : null}
     </View>
   );
 }
@@ -71,5 +85,11 @@ const styles = StyleSheet.create({
   },
   focused: {
     borderColor: colors.primary,
+  },
+  invalid: {
+    borderColor: colors.error,
+  },
+  errorMessage: {
+    color: colors.error,
   },
 });

@@ -12,7 +12,13 @@ export function Playground() {
   const [isDisabled, setIsDisabled] = useState(false);
   const [isSaving, setIsSaving] = useState(false);
   const [walletName, setWalletName] = useState('');
+  const [walletNameTouched, setWalletNameTouched] = useState(false);
   const [description, setDescription] = useState('');
+
+  const walletNameError =
+    walletNameTouched && walletName.trim() === ''
+      ? 'Enter a wallet name.'
+      : undefined;
 
   async function handleSave() {
     try {
@@ -39,6 +45,8 @@ export function Playground() {
           placeholder="Enter wallet name"
           value={walletName}
           onChangeText={setWalletName}
+          onBlur={() => setWalletNameTouched(true)}
+          error={walletNameError}
         />
 
         <AppInput
