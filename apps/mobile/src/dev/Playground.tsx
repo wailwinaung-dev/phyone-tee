@@ -15,6 +15,7 @@ export function Playground() {
   const [walletName, setWalletName] = useState('');
   const [walletNameTouched, setWalletNameTouched] = useState(false);
   const [description, setDescription] = useState('');
+  const [showPassword, setShowPassword] = useState(false);
 
   const walletNameError =
     walletNameTouched && walletName.trim() === ''
@@ -37,7 +38,11 @@ export function Playground() {
     }
   }
   return (
-    <ScrollView style={styles.container} contentContainerStyle={styles.content}>
+    <ScrollView
+      style={styles.container}
+      contentContainerStyle={styles.content}
+      keyboardShouldPersistTaps="handled"
+    >
       <View style={styles.group}>
         <AppText variant="title">Input Preview</AppText>
 
@@ -58,6 +63,16 @@ export function Playground() {
           onChangeText={setWalletName}
           onBlur={() => setWalletNameTouched(true)}
           error={walletNameError}
+          renderLeftIcon={(props) => <Ionicons name="wallet-outline" {...props} />}
+          rightAction={
+            walletName.length > 0
+              ? {
+                  accessibilityLabel: 'Clear wallet name',
+                  renderIcon: (props) => <Ionicons name="close-circle" {...props} />,
+                  onPress: () => setWalletName(''),
+                }
+              : undefined
+          }
         />
 
         <AppInput
@@ -67,6 +82,22 @@ export function Playground() {
           placeholder="မှတ်ချက် ရေးပါ"
           value={description}
           onChangeText={setDescription}
+        />
+
+        <AppInput
+          label="Password preview"
+          placeholder="Enter sample text"
+          disabled={inputsDisabled}
+          autoCapitalize="none"
+          autoCorrect={false}
+          secureTextEntry={!showPassword}
+          rightAction={{
+            accessibilityLabel: showPassword ? 'Hide password' : 'Show password',
+            renderIcon: (props) => (
+              <Ionicons name={showPassword ? 'eye-off-outline' : 'eye-outline'} {...props} />
+            ),
+            onPress: () => setShowPassword((visible) => !visible),
+          }}
         />
       </View>
 
