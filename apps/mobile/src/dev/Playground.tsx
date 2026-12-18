@@ -10,6 +10,7 @@ import { AppInput } from '@/components/ui/AppInput';
 
 export function Playground() {
   const [isDisabled, setIsDisabled] = useState(false);
+  const [inputsDisabled, setInputsDisabled] = useState(false);
   const [isSaving, setIsSaving] = useState(false);
   const [walletName, setWalletName] = useState('');
   const [walletNameTouched, setWalletNameTouched] = useState(false);
@@ -40,8 +41,18 @@ export function Playground() {
       <View style={styles.group}>
         <AppText variant="title">Input Preview</AppText>
 
+        <View style={styles.switchRow}>
+          <AppText variant="bodyMedium">Disable Inputs</AppText>
+          <Switch
+            accessibilityLabel="Disable Inputs"
+            value={inputsDisabled}
+            onValueChange={setInputsDisabled}
+          />
+        </View>
+
         <AppInput
           label="Wallet Name"
+          disabled={inputsDisabled}
           placeholder="Enter wallet name"
           value={walletName}
           onChangeText={setWalletName}
@@ -51,6 +62,7 @@ export function Playground() {
 
         <AppInput
           label="မှတ်ချက်"
+          disabled={inputsDisabled}
           language="my"
           placeholder="မှတ်ချက် ရေးပါ"
           value={description}

@@ -31,6 +31,7 @@ export const colors = {
   expenseBackground: palette.peach,
 
   // Interaction
+  inputDisabledBackground: palette.lightGray,
   buttonPrimary: palette.darkGreen,
   buttonSecondary: palette.lime,
   buttonOutline: palette.forestGreen,

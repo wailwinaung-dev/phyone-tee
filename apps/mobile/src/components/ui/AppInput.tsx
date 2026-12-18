@@ -11,12 +11,14 @@ import { typography } from '@/theme/typography';
 interface AppInputProps extends TextInputProps {
   label?: string;
   error?: string;
+  disabled?: boolean;
   language?: keyof typeof typography;
 }
 
 export function AppInput({
   label,
   error,
+  disabled = false,
   language = 'en',
   onFocus,
   onBlur,
@@ -38,6 +40,8 @@ export function AppInput({
         placeholderTextColor={colors.textSecondary}
         underlineColorAndroid="transparent"
         {...props}
+        readOnly={disabled ? true : props.readOnly}
+        aria-disabled={disabled ? true : props['aria-disabled']}
         onFocus={(event) => {
           setIsFocused(true);
           onFocus?.(event);
@@ -49,8 +53,9 @@ export function AppInput({
         style={[
           styles.input,
           typography[language].input,
-          isFocused && styles.focused,
+          isFocused && !disabled && styles.focused,
           error ? styles.invalid : null,
+          disabled && styles.disabled,
           style,
         ]}
       />
@@ -85,6 +90,10 @@ const styles = StyleSheet.create({
   },
   focused: {
     borderColor: colors.primary,
+  },
+  disabled: {
+    backgroundColor: colors.inputDisabledBackground,
+    color: colors.textSecondary,
   },
   invalid: {
     borderColor: colors.error,
