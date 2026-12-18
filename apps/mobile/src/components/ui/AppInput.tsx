@@ -1,3 +1,4 @@
+import { useState } from 'react';
 import { StyleSheet, TextInput, View } from 'react-native';
 import type { TextInputProps } from 'react-native';
 
@@ -15,9 +16,13 @@ interface AppInputProps extends TextInputProps {
 export function AppInput({
   label,
   language = 'en',
+  onFocus,
+  onBlur,
   style,
   ...props
 }: AppInputProps) {
+  const [isFocused, setIsFocused] = useState(false);
+
   return (
     <View style={styles.container}>
       {label ? (
@@ -31,7 +36,20 @@ export function AppInput({
         placeholderTextColor={colors.textSecondary}
         underlineColorAndroid="transparent"
         {...props}
-        style={[styles.input, typography[language].input, style]}
+        onFocus={(event) => {
+          setIsFocused(true);
+          onFocus?.(event);
+        }}
+        onBlur={(event) => {
+          setIsFocused(false);
+          onBlur?.(event);
+        }}
+        style={[
+          styles.input,
+          typography[language].input,
+          isFocused && styles.focused,
+          style,
+        ]}
       />
     </View>
   );
@@ -47,7 +65,11 @@ const styles = StyleSheet.create({
     borderColor: colors.border,
     borderRadius: componentRadius.input,
     paddingHorizontal: spacing[16],
-    paddingVertical: spacing[12],
+    paddingVertical: spacing[8],
+    minHeight: 56,
     color: colors.textPrimary,
+  },
+  focused: {
+    borderColor: colors.primary,
   },
 });
