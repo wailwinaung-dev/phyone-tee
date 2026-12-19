@@ -8,8 +8,6 @@ import { Playground } from '@/dev/Playground';
 import { BalanceSection } from '@/features/dashboard/components/BalanceSection';
 import { MonthlySummary } from '@/features/dashboard/components/MonthlySummary';
 import { RecentActivity } from '@/features/dashboard/components/RecentActivity';
-import { sampleData } from '@/features/dashboard/mockData';
-import type { Scope } from '@/features/dashboard/types';
 import { colors } from '@/theme/colors';
 import { componentRadius } from '@/theme/radius';
 import { layout, spacing } from '@/theme/spacing';
@@ -17,26 +15,16 @@ import { layout, spacing } from '@/theme/spacing';
 export default function HomeScreen() {
   const isFocused = useIsFocused();
   const [isPlaygroundOpen, setIsPlaygroundOpen] = useState(false);
-  const [scope, setScope] = useState<Scope>('Family');
-  const [hidden, setHidden] = useState(false);
-  const data = sampleData[scope];
 
   return (
     <SafeAreaView edges={['top']} style={styles.container}>
       {isFocused && !isPlaygroundOpen && <StatusBar style="light" />}
       <ScrollView contentContainerStyle={styles.content}>
-        <BalanceSection
-          scope={scope}
-          onScopeChange={setScope}
-          balance={data.balance}
-          hidden={hidden}
-          onToggleHidden={() => setHidden((value) => !value)}
-        />
+        <BalanceSection />
 
         <View style={styles.sheet}>
-          <MonthlySummary scope={scope} hidden={hidden} />
-
-          <RecentActivity transactions={data.activity} hidden={hidden} />
+          <MonthlySummary />
+          <RecentActivity />
 
           {__DEV__ && (
             <Button

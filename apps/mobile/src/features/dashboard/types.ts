@@ -1,7 +1,5 @@
 import type { IoniconsIconName } from '@react-native-vector-icons/ionicons';
 
-export type Scope = 'Personal' | 'Family';
-
 export interface MonthlySummary {
   income: number;
   expenses: number;

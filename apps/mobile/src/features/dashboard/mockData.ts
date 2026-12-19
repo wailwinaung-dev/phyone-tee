@@ -1,4 +1,5 @@
-import type { ActivityItem, MonthlySummary, Scope } from './types';
+import type { Scope } from '@/stores/useWalletStore';
+import type { ActivityItem, MonthlySummary } from './types';
 
 interface DashboardData {
   balance: number;

@@ -1,17 +1,17 @@
 import { StyleSheet, View } from 'react-native';
 
 import { AppText } from '@/components/ui/AppText';
+import { useWalletStore } from '@/stores/useWalletStore';
 import { colors } from '@/theme/colors';
 import { spacing } from '@/theme/spacing';
-import type { ActivityItem } from '../types';
+import { sampleData } from '../mockData';
 import { TransactionItem } from './TransactionItem';
 
-interface RecentActivityProps {
-  transactions: readonly ActivityItem[];
-  hidden: boolean;
-}
+export function RecentActivity() {
+  const scope = useWalletStore((state) => state.scope);
+  const hidden = useWalletStore((state) => state.hidden);
+  const transactions = sampleData[scope].activity;
 
-export function RecentActivity({ transactions, hidden }: RecentActivityProps) {
   return (
     <View style={styles.section}>
       <AppText variant="title">Recent activity</AppText>

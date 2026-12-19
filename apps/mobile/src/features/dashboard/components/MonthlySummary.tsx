@@ -5,19 +5,16 @@ import { Ionicons } from '@react-native-vector-icons/ionicons';
 import { AmountText } from '@/components/ui/AmountText';
 import { AppMonthPicker } from '@/components/ui/AppMonthPicker';
 import { AppText } from '@/components/ui/AppText';
+import { useWalletStore } from '@/stores/useWalletStore';
 import { colors } from '@/theme/colors';
 import { radius } from '@/theme/radius';
 import { layout, spacing } from '@/theme/spacing';
 import { getCurrentMonth, monthKey, monthName } from '@/utils/date';
 import { sampleData } from '../mockData';
-import type { Scope } from '../types';
 
-interface MonthlySummaryProps {
-  scope: Scope;
-  hidden: boolean;
-}
-
-export function MonthlySummary({ scope, hidden }: MonthlySummaryProps) {
+export function MonthlySummary() {
+  const scope = useWalletStore((state) => state.scope);
+  const hidden = useWalletStore((state) => state.hidden);
   const [selectedMonth, setSelectedMonth] = useState(getCurrentMonth);
   const [isMonthPickerOpen, setIsMonthPickerOpen] = useState(false);
   const month = `${monthName(selectedMonth.month)} ${selectedMonth.year}`;

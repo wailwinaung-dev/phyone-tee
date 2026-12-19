@@ -3,26 +3,19 @@ import { Ionicons } from '@react-native-vector-icons/ionicons';
 
 import { AmountText } from '@/components/ui/AmountText';
 import { AppText } from '@/components/ui/AppText';
+import { useWalletStore } from '@/stores/useWalletStore';
 import { colors } from '@/theme/colors';
 import { componentRadius } from '@/theme/radius';
 import { layout, spacing } from '@/theme/spacing';
-import type { Scope } from '../types';
+import { sampleData } from '../mockData';
 
-interface BalanceSectionProps {
-  scope: Scope;
-  onScopeChange: (scope: Scope) => void;
-  balance: number;
-  hidden: boolean;
-  onToggleHidden: () => void;
-}
+export function BalanceSection() {
+  const scope = useWalletStore((state) => state.scope);
+  const hidden = useWalletStore((state) => state.hidden);
+  const setScope = useWalletStore((state) => state.setScope);
+  const toggleHidden = useWalletStore((state) => state.toggleHidden);
+  const balance = sampleData[scope].balance;
 
-export function BalanceSection({
-  scope,
-  onScopeChange,
-  balance,
-  hidden,
-  onToggleHidden
-}: BalanceSectionProps) {
   return (
     <>
       <View style={styles.hero}>
@@ -47,7 +40,7 @@ export function BalanceSection({
                 accessibilityRole="button"
                 accessibilityState={{ selected }}
                 hitSlop={{ top: spacing[4], bottom: spacing[4] }}
-                onPress={() => onScopeChange(name)}
+                onPress={() => setScope(name)}
                 style={[styles.pill, selected && styles.selected]}
               >
                 <Ionicons
@@ -70,7 +63,7 @@ export function BalanceSection({
           <Pressable
             accessibilityRole="button"
             accessibilityLabel={hidden ? 'Show amounts' : 'Hide amounts'}
-            onPress={onToggleHidden}
+            onPress={toggleHidden}
             style={styles.visibility}
           >
             <AppText style={styles.white}>{scope} balance</AppText>
