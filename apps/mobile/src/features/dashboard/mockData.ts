@@ -1,22 +1,18 @@
 import type { ActivityItem, MonthlySummary, Scope } from './types';
 
-export const months = ['December 2026', 'November 2026', 'October 2026'] as const;
-
-export type Month = (typeof months)[number];
-
 interface DashboardData {
   balance: number;
-  monthly: Record<Month, MonthlySummary>;
+  monthly: Partial<Record<string, MonthlySummary>>;
   activity: readonly ActivityItem[];
 }
 
-export const sampleData = {
+export const sampleData: Record<Scope, DashboardData> = {
   Family: {
     balance: 1250000,
     monthly: {
-      'December 2026': { income: 1800000, expenses: 550000 },
-      'November 2026': { income: 1650000, expenses: 820000 },
-      'October 2026': { income: 1500000, expenses: 710000 }
+      '2026-12': { income: 1800000, expenses: 550000 },
+      '2026-11': { income: 1650000, expenses: 820000 },
+      '2026-10': { income: 1500000, expenses: 710000 }
     },
     activity: [
       {
@@ -38,9 +34,9 @@ export const sampleData = {
   Personal: {
     balance: 420000,
     monthly: {
-      'December 2026': { income: 600000, expenses: 180000 },
-      'November 2026': { income: 550000, expenses: 220000 },
-      'October 2026': { income: 520000, expenses: 165000 }
+      '2026-12': { income: 600000, expenses: 180000 },
+      '2026-11': { income: 550000, expenses: 220000 },
+      '2026-10': { income: 520000, expenses: 165000 }
     },
     activity: [
       {
@@ -59,4 +55,4 @@ export const sampleData = {
       }
     ]
   }
-} as const satisfies Record<Scope, DashboardData>;
+};

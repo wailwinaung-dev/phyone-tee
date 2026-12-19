@@ -6,10 +6,9 @@ import { useIsFocused } from 'expo-router';
 
 import { Playground } from '@/dev/Playground';
 import { BalanceSection } from '@/features/dashboard/components/BalanceSection';
-import { MonthPicker } from '@/features/dashboard/components/MonthPicker';
 import { MonthlySummary } from '@/features/dashboard/components/MonthlySummary';
 import { RecentActivity } from '@/features/dashboard/components/RecentActivity';
-import { months, sampleData, type Month } from '@/features/dashboard/mockData';
+import { sampleData } from '@/features/dashboard/mockData';
 import type { Scope } from '@/features/dashboard/types';
 import { colors } from '@/theme/colors';
 import { componentRadius } from '@/theme/radius';
@@ -18,12 +17,9 @@ import { layout, spacing } from '@/theme/spacing';
 export default function HomeScreen() {
   const isFocused = useIsFocused();
   const [isPlaygroundOpen, setIsPlaygroundOpen] = useState(false);
-  const [isMonthPickerOpen, setIsMonthPickerOpen] = useState(false);
-  const [month, setMonth] = useState<Month>(months[0]);
   const [scope, setScope] = useState<Scope>('Family');
   const [hidden, setHidden] = useState(false);
   const data = sampleData[scope];
-  const summary = data.monthly[month];
 
   return (
     <SafeAreaView edges={['top']} style={styles.container}>
@@ -38,12 +34,7 @@ export default function HomeScreen() {
         />
 
         <View style={styles.sheet}>
-          <MonthlySummary
-            month={month}
-            summary={summary}
-            hidden={hidden}
-            onMonthPress={() => setIsMonthPickerOpen(true)}
-          />
+          <MonthlySummary scope={scope} hidden={hidden} />
 
           <RecentActivity transactions={data.activity} hidden={hidden} />
 
@@ -56,17 +47,6 @@ export default function HomeScreen() {
           )}
         </View>
       </ScrollView>
-
-      <MonthPicker
-        visible={isMonthPickerOpen}
-        months={months}
-        month={month}
-        onSelect={(option) => {
-          setMonth(option);
-          setIsMonthPickerOpen(false);
-        }}
-        onClose={() => setIsMonthPickerOpen(false)}
-      />
 
       {__DEV__ && (
         <Modal

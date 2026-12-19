@@ -1,32 +1,34 @@
+import { useState } from 'react';
 import { Pressable, StyleSheet, View } from 'react-native';
 import { Ionicons } from '@react-native-vector-icons/ionicons';
 
 import { AmountText } from '@/components/ui/AmountText';
+import { AppMonthPicker } from '@/components/ui/AppMonthPicker';
 import { AppText } from '@/components/ui/AppText';
 import { colors } from '@/theme/colors';
 import { radius } from '@/theme/radius';
 import { layout, spacing } from '@/theme/spacing';
-import type { MonthlySummary as SummaryData } from '../types';
+import { getCurrentMonth, monthKey, monthName } from '@/utils/date';
+import { sampleData } from '../mockData';
+import type { Scope } from '../types';
 
 interface MonthlySummaryProps {
-  month: string;
-  summary: SummaryData;
+  scope: Scope;
   hidden: boolean;
-  onMonthPress: () => void;
 }
 
-export function MonthlySummary({
-  month,
-  summary,
-  hidden,
-  onMonthPress
-}: MonthlySummaryProps) {
+export function MonthlySummary({ scope, hidden }: MonthlySummaryProps) {
+  const [selectedMonth, setSelectedMonth] = useState(getCurrentMonth);
+  const [isMonthPickerOpen, setIsMonthPickerOpen] = useState(false);
+  const month = `${monthName(selectedMonth.month)} ${selectedMonth.year}`;
+  const summary = sampleData[scope].monthly[monthKey(selectedMonth)];
+
   return (
     <>
       <Pressable
         accessibilityRole="button"
         accessibilityLabel={`Select summary month, ${month}`}
-        onPress={onMonthPress}
+        onPress={() => setIsMonthPickerOpen(true)}
         style={styles.monthTrigger}
       >
         <AppText variant="heading">{month}</AppText>
@@ -54,12 +56,29 @@ export function MonthlySummary({
                 <AppText variant="label" style={styles.muted}>
                   {income ? 'Income' : 'Expenses'}
                 </AppText>
-                <AmountText amount={summary[key]} variant="summary" hidden={hidden} />
+                {summary ? (
+                  <AmountText amount={summary[key]} variant="summary" hidden={hidden} />
+                ) : (
+                  <AppText variant="subtitle">—</AppText>
+                )}
               </View>
             </View>
           );
         })}
       </View>
+      {!summary && (
+        <AppText variant="label" style={styles.muted}>
+          No sample data for this month.
+        </AppText>
+      )}
+
+      <AppMonthPicker
+        visible={isMonthPickerOpen}
+        value={selectedMonth}
+        minYear={2025}
+        onChange={setSelectedMonth}
+        onClose={() => setIsMonthPickerOpen(false)}
+      />
     </>
   );
 }
