@@ -20,11 +20,16 @@ import { colors } from '@/theme/colors';
 import { componentRadius, radius } from '@/theme/radius';
 import { layout, spacing } from '@/theme/spacing';
 
+const months = ['December 2026', 'November 2026', 'October 2026'] as const;
+
 const sampleData = {
   Family: {
     balance: 1250000,
-    income: 1800000,
-    expenses: 550000,
+    monthly: {
+      'December 2026': { income: 1800000, expenses: 550000 },
+      'November 2026': { income: 1650000, expenses: 820000 },
+      'October 2026': { income: 1500000, expenses: 710000 }
+    },
     activity: [
       {
         title: 'Groceries',
@@ -42,8 +47,11 @@ const sampleData = {
   },
   Personal: {
     balance: 420000,
-    income: 600000,
-    expenses: 180000,
+    monthly: {
+      'December 2026': { income: 600000, expenses: 180000 },
+      'November 2026': { income: 550000, expenses: 220000 },
+      'October 2026': { income: 520000, expenses: 165000 }
+    },
     activity: [
       {
         title: 'Lunch',
@@ -63,14 +71,17 @@ const sampleData = {
 
 export default function HomeScreen() {
   const isFocused = useIsFocused();
-  const [isOpen, setIsOpen] = useState(false);
+  const [isPlaygroundOpen, setIsPlaygroundOpen] = useState(false);
+  const [isMonthPickerOpen, setIsMonthPickerOpen] = useState(false);
+  const [month, setMonth] = useState<(typeof months)[number]>(months[0]);
   const [scope, setScope] = useState<keyof typeof sampleData>('Family');
   const [hidden, setHidden] = useState(false);
   const data = sampleData[scope];
+  const summary = data.monthly[month];
 
   return (
     <SafeAreaView edges={['top']} style={styles.container}>
-      {isFocused && !isOpen && <StatusBar style="light" />}
+      {isFocused && !isPlaygroundOpen && <StatusBar style="light" />}
       <ScrollView contentContainerStyle={styles.content}>
         <View style={styles.hero}>
           <View style={styles.row}>
@@ -85,7 +96,7 @@ export default function HomeScreen() {
             </View>
           </View>
 
-          <View style={styles.row}>
+          <View style={[styles.row, styles.scopeRow]}>
             {(['Personal', 'Family'] as const).map((name) => {
               const selected = scope === name;
               return (
@@ -93,16 +104,17 @@ export default function HomeScreen() {
                   key={name}
                   accessibilityRole="button"
                   accessibilityState={{ selected }}
+                  hitSlop={{ top: spacing[4], bottom: spacing[4] }}
                   onPress={() => setScope(name)}
                   style={[styles.pill, selected && styles.selected]}
                 >
                   <Ionicons
                     name={name === 'Family' ? 'people' : 'lock-closed-outline'}
                     color={selected ? colors.primary : colors.textOnPrimary}
-                    size={18}
+                    size={16}
                   />
                   <AppText
-                    variant="bodyMedium"
+                    variant="label"
                     style={!selected && styles.white}
                   >
                     {name}
@@ -141,7 +153,15 @@ export default function HomeScreen() {
         </View>
 
         <View style={styles.sheet}>
-          <AppText variant="heading">December</AppText>
+          <Pressable
+            accessibilityRole="button"
+            accessibilityLabel={`Select summary month, ${month}`}
+            onPress={() => setIsMonthPickerOpen(true)}
+            style={styles.monthTrigger}
+          >
+            <AppText variant="heading">{month}</AppText>
+            <Ionicons name="chevron-down" size={20} color={colors.primary} />
+          </Pressable>
           <View style={styles.row}>
             {(['income', 'expenses'] as const).map((key) => {
               const income = key === 'income';
@@ -164,7 +184,7 @@ export default function HomeScreen() {
                     <AppText variant="label" style={styles.muted}>
                       {income ? 'Income' : 'Expenses'}
                     </AppText>
-                    <AmountText amount={data[key]} variant="summary" hidden={hidden} />
+                    <AmountText amount={summary[key]} variant="summary" hidden={hidden} />
                   </View>
                 </View>
               );
@@ -198,20 +218,56 @@ export default function HomeScreen() {
             <Button
               title="Open Playground"
               color={colors.primary}
-              onPress={() => setIsOpen(true)}
+              onPress={() => setIsPlaygroundOpen(true)}
             />
           )}
         </View>
       </ScrollView>
 
+      <Modal
+        visible={isMonthPickerOpen}
+        transparent
+        animationType="fade"
+        onRequestClose={() => setIsMonthPickerOpen(false)}
+      >
+        <View style={styles.picker}>
+          <Pressable
+            style={StyleSheet.absoluteFill}
+            accessibilityRole="button"
+            accessibilityLabel="Close month picker"
+            onPress={() => setIsMonthPickerOpen(false)}
+          />
+          <SafeAreaView edges={['bottom']} style={styles.pickerSheet}>
+            <AppText variant="title">Select month</AppText>
+            {months.map((option) => (
+              <Pressable
+                key={option}
+                accessibilityRole="button"
+                accessibilityState={{ selected: option === month }}
+                style={styles.monthOption}
+                onPress={() => {
+                  setMonth(option);
+                  setIsMonthPickerOpen(false);
+                }}
+              >
+                <AppText variant="bodyMedium">{option}</AppText>
+                {option === month && (
+                  <Ionicons name="checkmark" color={colors.primary} size={22} />
+                )}
+              </Pressable>
+            ))}
+          </SafeAreaView>
+        </View>
+      </Modal>
+
       {__DEV__ && (
         <Modal
-          visible={isOpen}
+          visible={isPlaygroundOpen}
           animationType="slide"
-          onRequestClose={() => setIsOpen(false)}
+          onRequestClose={() => setIsPlaygroundOpen(false)}
         >
           <SafeAreaView style={styles.modal}>
-            <Button title="Close" onPress={() => setIsOpen(false)} />
+            <Button title="Close" onPress={() => setIsPlaygroundOpen(false)} />
             <Playground />
           </SafeAreaView>
         </Modal>
@@ -241,17 +297,43 @@ const styles = StyleSheet.create({
     justifyContent: 'center',
     alignItems: 'center'
   },
+  scopeRow: { minHeight: spacing[48] },
   pill: {
     flexDirection: 'row',
     alignItems: 'center',
     justifyContent: 'center',
-    paddingHorizontal: spacing[16],
-    minHeight: spacing[48],
+    paddingHorizontal: spacing[12],
+    minHeight: spacing[40],
     gap: layout.iconGap,
     borderRadius: componentRadius.button,
     flexShrink: 1
   },
   selected: { backgroundColor: colors.accent },
+  monthTrigger: {
+    alignSelf: 'flex-start',
+    flexDirection: 'row',
+    alignItems: 'center',
+    gap: layout.iconGap,
+    minHeight: spacing[48]
+  },
+  picker: {
+    flex: 1,
+    justifyContent: 'flex-end',
+    backgroundColor: 'rgba(0, 0, 0, 0.4)'
+  },
+  pickerSheet: {
+    backgroundColor: colors.background,
+    borderTopLeftRadius: componentRadius.sheet,
+    borderTopRightRadius: componentRadius.sheet,
+    padding: layout.screenPadding,
+    gap: spacing[8]
+  },
+  monthOption: {
+    flexDirection: 'row',
+    alignItems: 'center',
+    justifyContent: 'space-between',
+    minHeight: spacing[48]
+  },
   visibility: {
     alignSelf: 'flex-start',
     flexDirection: 'row',
