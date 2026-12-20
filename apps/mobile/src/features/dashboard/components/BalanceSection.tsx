@@ -9,7 +9,11 @@ import { componentRadius } from '@/theme/radius';
 import { layout, spacing } from '@/theme/spacing';
 import { sampleData } from '../mockData';
 
-export function BalanceSection() {
+interface BalanceSectionProps {
+  onLogoLongPress?: () => void;
+}
+
+export function BalanceSection({ onLogoLongPress }: BalanceSectionProps) {
   const scope = useWalletStore((state) => state.scope);
   const hidden = useWalletStore((state) => state.hidden);
   const setScope = useWalletStore((state) => state.setScope);
@@ -20,9 +24,19 @@ export function BalanceSection() {
     <>
       <View style={styles.hero}>
         <View style={styles.row}>
-          <AppText variant="heading" style={styles.lime}>
-            P
-          </AppText>
+          <Pressable
+            disabled={!onLogoLongPress}
+            accessible={!!onLogoLongPress}
+            accessibilityRole="button"
+            accessibilityLabel="Open developer playground"
+            accessibilityHint="Long press to open"
+            hitSlop={spacing[12]}
+            onLongPress={onLogoLongPress}
+          >
+            <AppText variant="heading" style={styles.lime}>
+              P
+            </AppText>
+          </Pressable>
           <AppText variant="heading" style={[styles.white, styles.grow]}>
             PhyoneTee
           </AppText>

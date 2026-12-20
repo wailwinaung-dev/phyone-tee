@@ -17,20 +17,26 @@ export function MonthlySummary() {
   const hidden = useWalletStore((state) => state.hidden);
   const [selectedMonth, setSelectedMonth] = useState(getCurrentMonth);
   const [isMonthPickerOpen, setIsMonthPickerOpen] = useState(false);
-  const month = `${monthName(selectedMonth.month)} ${selectedMonth.year}`;
+  const { month, year } = selectedMonth;
   const summary = sampleData[scope].monthly[monthKey(selectedMonth)];
 
   return (
     <>
-      <Pressable
-        accessibilityRole="button"
-        accessibilityLabel={`Select summary month, ${month}`}
-        onPress={() => setIsMonthPickerOpen(true)}
-        style={styles.monthTrigger}
-      >
-        <AppText variant="heading">{month}</AppText>
-        <Ionicons name="chevron-down" size={20} color={colors.primary} />
-      </Pressable>
+      <View style={[styles.row, styles.header]}>
+        <AppText variant="title">Monthly Summary</AppText>
+        <Pressable
+          accessibilityRole="button"
+          accessibilityLabel={`Select summary month, ${monthName(month)} ${year}`}
+          hitSlop={{ top: spacing[8], bottom: spacing[8] }}
+          onPress={() => setIsMonthPickerOpen(true)}
+          style={({ pressed }) => [styles.monthTrigger, pressed && styles.pressed]}
+        >
+          <AppText variant="label" style={styles.monthLabel}>
+            {monthName(month, 'short')} {year}
+          </AppText>
+          <Ionicons name="chevron-down" size={16} color={colors.primary} />
+        </Pressable>
+      </View>
       <View style={styles.row}>
         {(['income', 'expenses'] as const).map((key) => {
           const income = key === 'income';
@@ -84,13 +90,20 @@ const styles = StyleSheet.create({
   row: { flexDirection: 'row', alignItems: 'center', gap: layout.itemGap },
   grow: { flex: 1 },
   muted: { color: colors.textSecondary },
+  header: { justifyContent: 'space-between', flexWrap: 'wrap', minHeight: spacing[48] },
   monthTrigger: {
-    alignSelf: 'flex-start',
     flexDirection: 'row',
     alignItems: 'center',
     gap: layout.iconGap,
-    minHeight: spacing[48]
+    minHeight: spacing[32],
+    paddingHorizontal: spacing[12],
+    paddingVertical: spacing[4],
+    borderWidth: 1,
+    borderColor: colors.border,
+    borderRadius: radius.full
   },
+  monthLabel: { color: colors.primary },
+  pressed: { backgroundColor: colors.selectedBackground },
   total: { flex: 1, flexDirection: 'row', gap: layout.iconGap },
   divider: {
     borderLeftWidth: 1,

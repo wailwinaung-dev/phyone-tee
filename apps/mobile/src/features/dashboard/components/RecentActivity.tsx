@@ -1,4 +1,5 @@
-import { StyleSheet, View } from 'react-native';
+import { Pressable, StyleSheet, View } from 'react-native';
+import { router } from 'expo-router';
 
 import { AppText } from '@/components/ui/AppText';
 import { useWalletStore } from '@/stores/useWalletStore';
@@ -14,7 +15,18 @@ export function RecentActivity() {
 
   return (
     <View style={styles.section}>
-      <AppText variant="title">Recent activity</AppText>
+      <View style={styles.header}>
+        <AppText variant="title" style={styles.title}>Recent activity</AppText>
+        <Pressable
+          accessibilityRole="link"
+          accessibilityLabel="See all activity"
+          hitSlop={spacing[8]}
+          onPress={() => router.navigate('/activity')}
+          style={({ pressed }) => pressed && styles.pressed}
+        >
+          <AppText variant="bodyMedium" style={styles.link}>See all</AppText>
+        </Pressable>
+      </View>
       {transactions.map((item) => (
         <TransactionItem key={item.id} item={item} hidden={hidden} />
       ))}
@@ -23,6 +35,10 @@ export function RecentActivity() {
 }
 
 const styles = StyleSheet.create({
+  header: { flexDirection: 'row', alignItems: 'center', gap: spacing[8] },
+  title: { flex: 1 },
+  link: { color: colors.primary, paddingVertical: spacing[4] },
+  pressed: { opacity: 0.6 },
   section: {
     borderTopWidth: 1,
     borderColor: colors.border,

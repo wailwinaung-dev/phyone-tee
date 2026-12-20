@@ -20,19 +20,13 @@ export default function HomeScreen() {
     <SafeAreaView edges={['top']} style={styles.container}>
       {isFocused && !isPlaygroundOpen && <StatusBar style="light" />}
       <ScrollView contentContainerStyle={styles.content}>
-        <BalanceSection />
+        <BalanceSection
+          onLogoLongPress={__DEV__ ? () => setIsPlaygroundOpen(true) : undefined}
+        />
 
         <View style={styles.sheet}>
           <MonthlySummary />
           <RecentActivity />
-
-          {__DEV__ && (
-            <Button
-              title="Open Playground"
-              color={colors.primary}
-              onPress={() => setIsPlaygroundOpen(true)}
-            />
-          )}
         </View>
       </ScrollView>
 
