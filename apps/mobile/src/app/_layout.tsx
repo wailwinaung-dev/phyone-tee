@@ -1,3 +1,4 @@
+import '@/i18n';
 import { useEffect, useState } from 'react';
 import { Stack } from 'expo-router';
 import { useFonts } from 'expo-font';

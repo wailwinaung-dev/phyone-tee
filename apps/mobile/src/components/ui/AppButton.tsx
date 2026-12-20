@@ -71,7 +71,7 @@ const buttonVariants = {
 
 export function AppButton({
   title,
-  language = 'en',
+  language,
   variant = 'primary',
   disabled = false,
   loading = false,

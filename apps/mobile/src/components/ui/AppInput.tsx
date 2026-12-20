@@ -4,6 +4,7 @@ import { Pressable, StyleSheet, TextInput, View } from 'react-native';
 import type { TextInputProps } from 'react-native';
 
 import { AppText } from '@/components/ui/AppText';
+import { useAppLanguage } from '@/i18n/useAppLanguage';
 import { colors } from '@/theme/colors';
 import { componentRadius } from '@/theme/radius';
 import { spacing } from '@/theme/spacing';
@@ -30,19 +31,22 @@ export function AppInput({
   label,
   error,
   disabled = false,
-  language = 'en',
+  language,
   onFocus,
   onBlur,
   style,
   ...props
 }: AppInputProps) {
+  const appLanguage = useAppLanguage();
+  const fontLanguage = language ?? appLanguage;
+
   const [isFocused, setIsFocused] = useState(false);
   const iconProps = { color: colors.textSecondary, size: 20 };
 
   return (
     <View style={styles.container}>
       {label ? (
-        <AppText variant="label" language={language}>
+        <AppText variant="label" language={fontLanguage}>
           {label}
         </AppText>
       ) : null}
@@ -73,7 +77,7 @@ export function AppInput({
           }}
           style={[
             styles.input,
-            typography[language].input,
+            typography[fontLanguage].input,
             disabled && styles.disabledText,
             style,
           ]}
@@ -98,7 +102,7 @@ export function AppInput({
       {error ? (
         <AppText
           variant="caption"
-          language={language}
+          language={fontLanguage}
           style={styles.errorMessage}
           accessibilityLiveRegion="polite"
         >

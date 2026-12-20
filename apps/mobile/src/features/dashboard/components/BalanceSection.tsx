@@ -35,11 +35,11 @@ export function BalanceSection({ onLogoLongPress }: BalanceSectionProps) {
             hitSlop={spacing[12]}
             onLongPress={onLogoLongPress}
           >
-            <AppText variant="heading" style={styles.lime}>
+            <AppText language="en" variant="heading" style={styles.lime}>
               P
             </AppText>
           </Pressable>
-          <AppText variant="heading" style={[styles.white, styles.grow]}>
+          <AppText language="en" variant="heading" style={[styles.white, styles.grow]}>
             PhyoneTee
           </AppText>
           <View style={styles.avatar}>

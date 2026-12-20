@@ -1,12 +1,15 @@
 import { Fragment } from 'react';
 import { Pressable, StyleSheet, View } from 'react-native';
+import { useTranslation } from 'react-i18next';
 import { router } from 'expo-router';
 import type { BottomTabBarProps } from 'expo-router/js-tabs';
 import { Ionicons } from '@react-native-vector-icons/ionicons';
 import type { IoniconsIconName } from '@react-native-vector-icons/ionicons';
 
 import { AppText } from '@/components/ui/AppText';
+import { useAppLanguage } from '@/i18n/useAppLanguage';
 import { colors } from '@/theme/colors';
+import { typography } from '@/theme/typography';
 import { radius } from '@/theme/radius';
 import { spacing } from '@/theme/spacing';
 
@@ -20,6 +23,9 @@ const icons: Record<string, [IoniconsIconName, IoniconsIconName]> = {
 export function BottomNavigation({
   state, descriptors, emitter, navigateToTab, insets
 }: BottomTabBarProps) {
+  const { t } = useTranslation();
+  const language = useAppLanguage();
+
   return (
     <View style={[styles.bar, {
       paddingBottom: insets.bottom + spacing[8],
@@ -45,7 +51,7 @@ export function BottomNavigation({
             {route.name === 'activity' && (
               <Pressable
                 accessibilityRole="button"
-                accessibilityLabel="New entry"
+                accessibilityLabel={t('tabs.newEntry')}
                 onPress={() => router.navigate('/new-entry')}
                 style={styles.slot}
               >
@@ -65,7 +71,10 @@ export function BottomNavigation({
               style={({ pressed }) => [styles.slot, pressed && styles.pressed]}
             >
               <Ionicons name={selected ? filled : outline} size={24} color={color} />
-              <AppText variant="caption" style={[{ color }, selected && styles.active]}>
+              <AppText
+                variant="caption"
+                style={[{ color }, selected && { fontFamily: typography[language].title.fontFamily }]}
+              >
                 {label}
               </AppText>
             </Pressable>
@@ -91,7 +100,6 @@ const styles = StyleSheet.create({
     justifyContent: 'center',
     gap: spacing[4]
   },
-  active: { fontFamily: 'InterSemiBold' },
   add: {
     width: spacing[48],
     height: spacing[48],

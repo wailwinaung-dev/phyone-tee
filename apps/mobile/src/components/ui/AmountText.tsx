@@ -16,6 +16,7 @@ export function AmountText({ amount, variant, hidden = false }: AmountTextProps)
 
   return (
     <AppText
+      language="en"
       variant="subtitle"
       style={[
         isBalance && styles.balance,
