@@ -1,9 +1,9 @@
-import '@/i18n';
 import { useEffect, useState } from 'react';
 import { Stack } from 'expo-router';
 import { useFonts } from 'expo-font';
 import { ActivityIndicator, StyleSheet, Text, View } from 'react-native';
 
+import { restoreLanguage } from '@/i18n';
 import { useWalletStore } from '@/stores/useWalletStore';
 import { fonts } from '@/theme/fonts';
 import { colors } from '@/theme/colors';
@@ -11,15 +11,18 @@ import { colors } from '@/theme/colors';
 export default function RootLayout() {
   const [fontsLoaded, fontError] = useFonts(fonts);
 
-  const [walletReady, setWalletReady] = useState(false);
+  const [preferencesReady, setPreferencesReady] = useState(false);
 
   useEffect(() => {
-    async function restoreWallet() {
-      await useWalletStore.persist.rehydrate();
-      setWalletReady(true);
+    async function restorePreferences() {
+      await Promise.allSettled([
+        useWalletStore.persist.rehydrate(),
+        restoreLanguage()
+      ]);
+      setPreferencesReady(true);
     }
 
-    void restoreWallet();
+    void restorePreferences();
   }, []);
 
   if (fontError) {
@@ -32,7 +35,7 @@ export default function RootLayout() {
     );
   }
 
-  if (!fontsLoaded || !walletReady) {
+  if (!fontsLoaded || !preferencesReady) {
     return (
       <View style={styles.container}>
         <ActivityIndicator size="large" color={colors.accent} />

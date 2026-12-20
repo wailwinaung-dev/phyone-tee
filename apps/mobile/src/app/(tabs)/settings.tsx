@@ -3,8 +3,9 @@ import { Ionicons } from '@react-native-vector-icons/ionicons';
 import { useTranslation } from 'react-i18next';
 
 import { AppText } from '@/components/ui/AppText';
-import { useWalletStore } from '@/stores/useWalletStore';
+import { setAppLanguage } from '@/i18n';
 import { useAppLanguage } from '@/i18n/useAppLanguage';
+import { useWalletStore } from '@/stores/useWalletStore';
 import { colors } from '@/theme/colors';
 import { layout, spacing } from '@/theme/spacing';
 
@@ -14,7 +15,7 @@ const languages = [
 ] as const;
 
 export default function SettingsScreen() {
-  const { t, i18n } = useTranslation();
+  const { t } = useTranslation();
   const language = useAppLanguage();
   const hidden = useWalletStore((state) => state.hidden);
   const toggleHidden = useWalletStore((state) => state.toggleHidden);
@@ -44,7 +45,7 @@ export default function SettingsScreen() {
             accessibilityRole="radio"
             accessibilityState={{ checked: selected }}
             accessibilityLabel={label}
-            onPress={() => i18n.changeLanguage(code)}
+            onPress={() => setAppLanguage(code)}
             style={({ pressed }) => [styles.row, pressed && styles.pressed]}
           >
             <AppText language={code} style={styles.grow}>{label}</AppText>
