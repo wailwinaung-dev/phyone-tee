@@ -1,4 +1,4 @@
-import type { Scope } from '@/stores/useWalletStore';
+import type { WalletScope } from '@phyonetee/shared';
 import type { ActivityItem, MonthlySummary } from './types';
 
 interface DashboardData {
@@ -7,8 +7,8 @@ interface DashboardData {
   activity: readonly ActivityItem[];
 }
 
-export const sampleData: Record<Scope, DashboardData> = {
-  Family: {
+export const sampleData: Record<WalletScope, DashboardData> = {
+  family: {
     balance: 1250000,
     monthly: {
       '2026-12': { income: 1800000, expenses: 550000 },
@@ -32,7 +32,7 @@ export const sampleData: Record<Scope, DashboardData> = {
       }
     ]
   },
-  Personal: {
+  personal: {
     balance: 420000,
     monthly: {
       '2026-12': { income: 600000, expenses: 180000 },

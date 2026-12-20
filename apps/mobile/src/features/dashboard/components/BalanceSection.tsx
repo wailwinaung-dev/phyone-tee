@@ -1,8 +1,10 @@
 import { Image, Pressable, StyleSheet, View } from 'react-native';
+import { walletScopes } from '@phyonetee/shared';
 import { Ionicons } from '@react-native-vector-icons/ionicons';
 
 import { AmountText } from '@/components/ui/AmountText';
 import { AppText } from '@/components/ui/AppText';
+import { scopeLabels } from '@/features/wallets/scopeLabels';
 import { useWalletStore } from '@/stores/useWalletStore';
 import { colors } from '@/theme/colors';
 import { componentRadius } from '@/theme/radius';
@@ -46,7 +48,7 @@ export function BalanceSection({ onLogoLongPress }: BalanceSectionProps) {
         </View>
 
         <View style={[styles.row, styles.scopeRow]}>
-          {(['Personal', 'Family'] as const).map((name) => {
+          {walletScopes.map((name) => {
             const selected = scope === name;
             return (
               <Pressable
@@ -58,7 +60,7 @@ export function BalanceSection({ onLogoLongPress }: BalanceSectionProps) {
                 style={[styles.pill, selected && styles.selected]}
               >
                 <Ionicons
-                  name={name === 'Family' ? 'people' : 'lock-closed-outline'}
+                  name={name === 'family' ? 'people' : 'lock-closed-outline'}
                   color={selected ? colors.primary : colors.textOnPrimary}
                   size={16}
                 />
@@ -66,7 +68,7 @@ export function BalanceSection({ onLogoLongPress }: BalanceSectionProps) {
                   variant="label"
                   style={!selected && styles.white}
                 >
-                  {name}
+                  {scopeLabels[name]}
                 </AppText>
               </Pressable>
             );
@@ -80,7 +82,7 @@ export function BalanceSection({ onLogoLongPress }: BalanceSectionProps) {
             onPress={toggleHidden}
             style={styles.visibility}
           >
-            <AppText style={styles.white}>{scope} balance</AppText>
+            <AppText style={styles.white}>{scopeLabels[scope]} balance</AppText>
             <Ionicons
               name={hidden ? 'eye-off-outline' : 'eye-outline'}
               size={20}

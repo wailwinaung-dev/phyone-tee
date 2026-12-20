@@ -6,6 +6,7 @@ import { Ionicons } from '@react-native-vector-icons/ionicons';
 
 import { AppInput } from '@/components/ui/AppInput';
 import { AppText } from '@/components/ui/AppText';
+import { scopeLabels } from '@/features/wallets/scopeLabels';
 import { useWalletStore } from '@/stores/useWalletStore';
 import { colors } from '@/theme/colors';
 import { layout, spacing } from '@/theme/spacing';
@@ -30,7 +31,7 @@ export default function NewEntryScreen() {
             <Ionicons name="close" size={24} color={colors.primary} />
           </Pressable>
           <AppText variant="title">New entry</AppText>
-          <AppText variant="label">{scope}</AppText>
+          <AppText variant="label">{scopeLabels[scope]}</AppText>
         </View>
         <View style={styles.row}>
           {types.map((name) => (
