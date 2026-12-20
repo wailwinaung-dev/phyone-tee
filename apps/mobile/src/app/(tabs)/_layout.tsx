@@ -1,46 +1,23 @@
 import { Tabs } from 'expo-router';
-import { Ionicons } from '@react-native-vector-icons/ionicons';
+
+import { BottomNavigation } from '@/components/navigation/BottomNavigation';
 import { colors } from '@/theme/colors';
 
 export default function TabLayout() {
   return (
     <Tabs
+      tabBar={BottomNavigation}
       screenOptions={{
-        tabBarActiveTintColor: colors.tabActive,
-        tabBarInactiveTintColor: colors.tabInactive,
-        tabBarStyle: {
-          backgroundColor: colors.background
-        }
+        headerStyle: { backgroundColor: colors.background },
+        headerTintColor: colors.primary,
+        headerShadowVisible: false,
+        sceneStyle: { backgroundColor: colors.background }
       }}
     >
-      <Tabs.Screen
-        name="index"
-        options={{
-          title: 'Home',
-          headerShown: false,
-          tabBarIcon: ({ focused, color, size }) => (
-            <Ionicons
-              name={focused ? 'home' : 'home-outline'}
-              color={color}
-              size={size}
-            />
-          )
-        }}
-      />
-
-      <Tabs.Screen
-        name="wallets"
-        options={{
-          title: 'Wallets',
-          tabBarIcon: ({ focused, color, size }) => (
-            <Ionicons
-              name={focused ? 'wallet' : 'wallet-outline'}
-              color={color}
-              size={size}
-            />
-          )
-        }}
-      />
+      <Tabs.Screen name="index" options={{ title: 'Home', headerShown: false }} />
+      <Tabs.Screen name="wallets" options={{ title: 'Wallets' }} />
+      <Tabs.Screen name="activity" options={{ title: 'Activity' }} />
+      <Tabs.Screen name="settings" options={{ title: 'Settings' }} />
     </Tabs>
   );
 }
